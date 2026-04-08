@@ -1,1 +1,13 @@
 extensions/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.vscode/
+.idea/
+*.log
+.DS_Store
