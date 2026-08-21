@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Master Guide & Toolkit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <header class="app-header">
+        <div class="logo-container">
+            <span class="logo-icon">🚀</span>
+            <div class="logo-text">
+                <h1>Hackathon Hub</h1>
+                <span class="tagline">Your Ultimate Win Guide & Toolkit</span>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+            <button class="nav-btn" data-tab="roadmap">🗺️ Roadmap Guide</button>
+            <button class="nav-btn" data-tab="checklist">✅ Prep Checklist</button>
+            <button class="nav-btn" data-tab="ideas">💡 Idea Generator</button>
+            <button class="nav-btn" data-tab="team">👥 Team Planner</button>
+            <button class="nav-btn" data-tab="pitch">🎤 Pitch Deck Builder</button>
+            <button class="nav-btn" data-tab="timer">⏱️ Sprint Timer</button>
+        </nav>
+        <div class="header-controls">
+            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Tab 1: Dashboard -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h2>Win Your Next Hackathon 🏆</h2>
+                    <p>Structured roadmaps, interactive checklists, AI idea prompts, team role management, pitch deck builder, and sprint timers all in one place.</p>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="dash-checklist-progress">0%</span>
+                        <span class="stat-label">Checklist Done</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="dash-team-count">0</span>
+                        <span class="stat-label">Team Members</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="dash-timer-display">24:00:00</span>
+                        <span class="stat-label">Sprint Time Left</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>⚡ Quick Actions</h3>
+                    <div class="quick-actions-grid">
+                        <button class="action-card" onclick="switchTab('roadmap')">
+                            <span class="action-icon">🗺️</span>
+                            <h4>Explore Roadmap</h4>
+                            <p>Follow stage-by-stage winning strategy.</p>
+                        </button>
+                        <button class="action-card" onclick="switchTab('ideas')">
+                            <span class="action-icon">💡</span>
+                            <h4>Generate Project Idea</h4>
+                            <p>Brainstorm unique hackathon projects & stacks.</p>
+                        </button>
+                        <button class="action-card" onclick="switchTab('pitch')">
+                            <span class="action-icon">🎤</span>
+                            <h4>Build Pitch Deck</h4>
+                            <p>Draft a winning 3-minute presentation script.</p>
+                        </button>
+                        <button class="action-card" onclick="switchTab('timer')">
+                            <span class="action-icon">⏱️</span>
+                            <h4>Start Hack Countdown</h4>
+                            <p>Keep your team on schedule with sprint timers.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔑 Top Golden Rules for Hackathons</h3>
+                    <ul class="golden-rules">
+                        <li><strong>Rule #1:</strong> Build a MVP (Minimum Viable Product), not a full product. Focus on 1 killer demo flow.</li>
+                        <li><strong>Rule #2:</strong> Start pitching on Day 1. Prepare slides while code is compiling.</li>
+                        <li><strong>Rule #3:</strong> Hardcode secondary APIs or mock data if third-party APIs fail.</li>
+                        <li><strong>Rule #4:</strong> Sleep at least 4-5 hours. Burnout leads to broken submissions.</li>
+                        <li><strong>Rule #5:</strong> Test your live demo setup on the actual stage / presentation screen early!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Roadmap Guide -->
+        <section id="tab-roadmap" class="tab-content">
+            <div class="section-header">
+                <h2>🗺️ Stage-by-Stage Hackathon Roadmap</h2>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-stage="all">All Stages</button>
+                    <button class="filter-btn" data-stage="before">1. Before Hackathon</button>
+                    <button class="filter-btn" data-stage="during">2. During Hackathon</button>
+                    <button class="filter-btn" data-stage="after">3. Submission & After</button>
+                </div>
+            </div>
+            <div id="roadmap-container" class="roadmap-grid">
+                <!-- Dynamic Roadmap items inserted via app.js -->
+            </div>
+        </section>
+
+        <!-- Tab 3: Interactive Prep Checklist -->
+        <section id="tab-checklist" class="tab-content">
+            <div class="section-header">
+                <h2>✅ Interactive Hackathon Checklist</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="checklist-progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="checklist-add-box">
+                <input type="text" id="custom-task-input" placeholder="Add custom task (e.g. Bring HDMI adapter, Register domain...)">
+                <select id="custom-task-category">
+                    <option value="Pre-Event">Pre-Event</option>
+                    <option value="Dev Setup">Dev Setup</option>
+                    <option value="Hacking">Hacking</option>
+                    <option value="Presentation">Presentation</option>
+                </select>
+                <button id="add-task-btn" class="primary-btn">+ Add Task</button>
+            </div>
+
+            <div class="checklist-columns">
+                <div class="checklist-category-card">
+                    <h3>🛠️ Dev Environment & Gear</h3>
+                    <div class="checklist-items" id="checklist-dev"></div>
+                </div>
+                <div class="checklist-category-card">
+                    <h3>🤝 Team & Project Setup</h3>
+                    <div class="checklist-items" id="checklist-team"></div>
+                </div>
+                <div class="checklist-category-card">
+                    <h3>🎨 Pitch & Submission</h3>
+                    <div class="checklist-items" id="checklist-pitch"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Idea Generator & Stack Advisor -->
+        <section id="tab-ideas" class="tab-content">
+            <div class="section-header">
+                <h2>💡 Project Idea & Tech Stack Generator</h2>
+                <p>Pick a track or difficulty level to generate high-impact project concepts!</p>
+            </div>
+
+            <div class="idea-controls card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="idea-domain">Select Track / Domain:</label>
+                        <select id="idea-domain">
+                            <option value="all">Any Domain</option>
+                            <option value="ai">AI / LLMs & Agents</option>
+                            <option value="fintech">FinTech & Payments</option>
+                            <option value="web3">Web3 & Decentralized</option>
+                            <option value="social">Social Good & Health</option>
+                            <option value="devtools">Developer Tools & Productivity</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="idea-complexity">Difficulty / Duration:</label>
+                        <select id="idea-complexity">
+                            <option value="all">Any Complexity</option>
+                            <option value="24h">24-Hour Quick MVP</option>
+                            <option value="48h">48-Hour Full Project</option>
+                        </select>
+                    </div>
+                    <button id="generate-idea-btn" class="primary-btn">🎲 Generate Idea</button>
+                </div>
+            </div>
+
+            <div id="idea-output" class="idea-display-card">
+                <div class="placeholder-text">Click "Generate Idea" to get inspired with a project concept, problem statement, recommended tech stack, and secret winning edge!</div>
+            </div>
+        </section>
+
+        <!-- Tab 5: Team Planner -->
+        <section id="tab-team" class="tab-content">
+            <div class="section-header">
+                <h2>👥 Team Formation & Role Planner</h2>
+                <p>Assign responsibilities early to ensure zero overlap and efficient output.</p>
+            </div>
+
+            <div class="grid-layout-2-col">
+                <div class="card">
+                    <h3>➕ Add Team Member</h3>
+                    <form id="team-form">
+                        <div class="form-group">
+                            <label for="member-name">Name / Handle:</label>
+                            <input type="text" id="member-name" placeholder="e.g. Alex" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member-role">Primary Role:</label>
+                            <select id="member-role">
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend / API Engineer">Backend / API Engineer</option>
+                                <option value="AI / Data Specialist">AI / Data Specialist</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Pitcher / Product Manager">Pitcher / Product Manager</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="member-tasks">Assigned Key Responsibilities:</label>
+                            <input type="text" id="member-tasks" placeholder="e.g. Build React UI, Connect OpenAI API...">
+                        </div>
+                        <button type="submit" class="primary-btn">+ Add Member</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Team Roster & Roles</h3>
+                    <div id="team-list" class="team-cards-list">
+                        <!-- Dynamic team member cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 6: Pitch Deck Builder -->
+        <section id="tab-pitch" class="tab-content">
+            <div class="section-header">
+                <h2>🎤 3-Minute Winning Pitch Deck Builder</h2>
+                <p>Fill in the guided sections below to generate a formatted pitch deck outline and presenter notes.</p>
+            </div>
+
+            <div class="grid-layout-2-col">
+                <div class="card pitch-editor">
+                    <h3>✏️ Edit Pitch Slides</h3>
+
+                    <div class="pitch-slide-field">
+                        <label>Slide 1: Hook & Problem Statement (30s)</label>
+                        <textarea id="pitch-problem" rows="3" placeholder="What is the massive pain point you are solving? Why now?"></textarea>
+                    </div>
+
+                    <div class="pitch-slide-field">
+                        <label>Slide 2: Solution & Value Proposition (30s)</label>
+                        <textarea id="pitch-solution" rows="3" placeholder="What is your app/product and how does it solve the problem seamlessly?"></textarea>
+                    </div>
+
+                    <div class="pitch-slide-field">
+                        <label>Slide 3: Live Demo Highlight (60s)</label>
+                        <textarea id="pitch-demo" rows="3" placeholder="What are the key steps shown during the live demonstration?"></textarea>
+                    </div>
+
+                    <div class="pitch-slide-field">
+                        <label>Slide 4: Tech Stack & Architecture (30s)</label>
+                        <textarea id="pitch-tech" rows="3" placeholder="What APIs, AI models, frameworks, or databases did you leverage?"></textarea>
+                    </div>
+
+                    <div class="pitch-slide-field">
+                        <label>Slide 5: Future Roadmap & Vision (30s)</label>
+                        <textarea id="pitch-future" rows="3" placeholder="How would you commercialize or scale this next?"></textarea>
+                    </div>
+
+                    <button id="copy-pitch-btn" class="secondary-btn">📋 Copy Formatted Script</button>
+                </div>
+
+                <div class="card pitch-preview-card">
+                    <h3>📄 Live Pitch Outline Preview</h3>
+                    <div id="pitch-preview-content" class="markdown-preview">
+                        <!-- Dynamic pitch preview -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 7: Sprint Timer -->
+        <section id="tab-timer" class="tab-content">
+            <div class="section-header">
+                <h2>⏱️ Hackathon Sprint Countdown & Milestone Timer</h2>
+                <p>Track your remaining time and structure your hacking blocks (Coding, Mid-point Check, Freeze, Polish).</p>
+            </div>
+
+            <div class="card timer-card">
+                <div class="timer-display-huge" id="timer-main-clock">24:00:00</div>
+                <div class="timer-controls">
+                    <button id="timer-start-btn" class="primary-btn">▶️ Start</button>
+                    <button id="timer-pause-btn" class="secondary-btn" disabled>⏸️ Pause</button>
+                    <button id="timer-reset-btn" class="outline-btn">🔄 Reset</button>
+                </div>
+
+                <div class="timer-presets">
+                    <span>Quick Set Duration:</span>
+                    <button class="preset-btn" data-hours="12">12 Hours</button>
+                    <button class="preset-btn active" data-hours="24">24 Hours</button>
+                    <button class="preset-btn" data-hours="36">36 Hours</button>
+                    <button class="preset-btn" data-hours="48">48 Hours</button>
+                </div>
+            </div>
+
+            <div class="card milestones-card">
+                <h3>🎯 Recommended Time Milestones</h3>
+                <div class="milestones-timeline">
+                    <div class="milestone-step">
+                        <span class="milestone-time">Hours 0 - 2</span>
+                        <strong>Brainstorming & Architecture:</strong> Finalize idea, split responsibilities, create Git repo.
+                    </div>
+                    <div class="milestone-step">
+                        <span class="milestone-time">Hours 2 - 12</span>
+                        <strong>Core Engine & Prototype:</strong> Build MVP core functionality & basic UI wireframe.
+                    </div>
+                    <div class="milestone-step">
+                        <span class="milestone-time">Hours 12 - 18</span>
+                        <strong>Integration & Testing:</strong> Connect Frontend with APIs/Backend, mock fallback data.
+                    </div>
+                    <div class="milestone-step">
+                        <span class="milestone-time">Hours 18 - 21</span>
+                        <strong>Feature Freeze & Polish:</strong> No new features! UI touchups, error handling, clean presentation.
+                    </div>
+                    <div class="milestone-step">
+                        <span class="milestone-time">Hours 21 - 24</span>
+                        <strong>Pitch & Demo Video Submission:</strong> Record 2-min demo video, write README, submit Devpost/Github.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hackathon Hub & Guider &copy; 2026. Built to help developers win hackathons worldwide.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
